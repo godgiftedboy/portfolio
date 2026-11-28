@@ -8,7 +8,7 @@ export const navItems = [
 export const gridItems = [
   {
     id: 1,
-    title: "Building Flutter applications for finance, public services, and health",
+    title: "Building cross-platform mobile applications for Android and iOS using Flutter.",
     description: "",
     className: "lg:col-span-3 md:col-span-6 md:row-span-4 lg:min-h-[28rem]",
     imgClassName: "w-full h-full",
