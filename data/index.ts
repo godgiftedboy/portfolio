@@ -49,8 +49,9 @@ export const gridItems = [
 
   {
     id: 5,
-    title: "Authentication, real-time data, and offline experiences",
+    title: "Mobile app quality, design, and security",
     description: "My focus",
+    body: "Building mobile apps with clear layouts, simple navigation, reliable performance, and secure handling of user data.",
     className: "md:col-span-3 md:row-span-2",
     imgClassName: "absolute right-0 bottom-0 md:w-96 w-60",
     titleClassName: "justify-center md:justify-start lg:justify-center",

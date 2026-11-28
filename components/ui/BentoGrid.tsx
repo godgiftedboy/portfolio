@@ -12,11 +12,12 @@ export const BentoGrid = ({ className, children }: { className?: string; childre
 );
 
 export const BentoGridItem = ({
-  className, title, description, id, img, imgClassName, titleClassName, spareImg,
+  className, title, description, body, id, img, imgClassName, titleClassName, spareImg,
 }: {
   className?: string;
   title?: ReactNode;
   description?: ReactNode;
+  body?: ReactNode;
   id: number;
   img?: string;
   imgClassName?: string;
@@ -45,6 +46,7 @@ export const BentoGridItem = ({
       <div className={cn("relative h-full min-h-48 flex flex-col p-6 lg:p-8", titleClassName)}>
         {description && <p className="text-white-100 text-base mb-2">{description}</p>}
         <h3 className="font-bold text-xl lg:text-2xl leading-snug">{title}</h3>
+        {body && <p className="mt-3 text-base leading-relaxed text-white-100">{body}</p>}
         {id === 2 && <GridGlobe />}
         {id === 3 && (
           <ul aria-label="Technology stack" className="flex flex-wrap gap-2 mt-6">
