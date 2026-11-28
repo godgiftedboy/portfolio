@@ -10,7 +10,7 @@ export const gridItems = [
     id: 1,
     title: "Building Flutter applications for finance, public services, and health",
     description: "",
-    className: "lg:col-span-3 md:col-span-6 md:row-span-4 lg:min-h-[60vh]",
+    className: "lg:col-span-3 md:col-span-6 md:row-span-4 lg:min-h-[28rem]",
     imgClassName: "w-full h-full",
     titleClassName: "justify-end",
     img: "./b1.svg",
@@ -63,7 +63,7 @@ export const gridItems = [
     description: "",
     className: "lg:col-span-2 md:col-span-3 md:row-span-1",
     imgClassName: "",
-    titleClassName: "justify-center md:max-w-full max-w-60 text-center",
+    titleClassName: "justify-center text-center",
     img: "",
     spareImg: "",
   },
@@ -157,11 +157,13 @@ export const workExperience = [
 export const socialMedia = [
   {
     id: 1,
+    name: "GitHub",
     img: "./git.svg",
     link:"https://github.com/godgiftedboy/"
   },
   {
     id: 2,
+    name: "LinkedIn",
     img: "./link.svg",
     link:"https://www.linkedin.com/in/raj-prajapati-98a9602a5/"
   },

@@ -1,7 +1,5 @@
-import Image from "next/image";
 import Hero from '../components/Hero'
 import {FloatingNav} from '../components/ui/FloatingNav'
-import { FaHome } from "react-icons/fa";
 import Grid from "@/components/Grid";
 import RecentProjects from "@/components/RecentProjects";
 import {navItems} from '@/data'
@@ -12,8 +10,10 @@ export const runtime = "edge";
 
 export default function Home() {
   return (
-    <main className="relative bg-black-100 flex justify-center items-center flex-col mx-auto sm:px-10 px-5 overflow-clip">
-      <div className="max-w-7xl w-full">
+    <>
+    <a href="#main-content" className="skip-link">Skip to content</a>
+    <main id="main-content" tabIndex={-1} className="relative bg-black-100 text-white flex justify-center items-center flex-col mx-auto px-4 sm:px-8 lg:px-10">
+      <div className="max-w-7xl w-full min-w-0">
         <FloatingNav navItems={navItems}></FloatingNav>
         <Hero/>
         <Grid/>
@@ -22,5 +22,6 @@ export default function Home() {
         <Footer/>
       </div>
     </main>
+    </>
   );
 }

@@ -2,6 +2,7 @@
 import React from "react";
 import {
   motion,
+  useReducedMotion,
   useAnimationFrame,
   useMotionTemplate,
   useMotionValue,
@@ -85,8 +86,10 @@ export const MovingBorder = ({
 }) => {
   const pathRef = useRef<any>();
   const progress = useMotionValue<number>(0);
+  const reducedMotion = useReducedMotion();
 
   useAnimationFrame((time) => {
+    if (reducedMotion) return;
     const length = pathRef.current?.getTotalLength();
     if (length) {
       const pxPerMillisecond = length / duration;

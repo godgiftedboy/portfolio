@@ -68,22 +68,45 @@
 
 @layer base {
   * {
-    @apply border-border !scroll-smooth;
+    @apply border-border;
   }
   body {
     @apply bg-background text-foreground;
   }
-  button {
-    @apply active:outline-none;
+  html { scroll-behavior: smooth; scroll-padding-top: 0; }
+  section[id], footer[id] { scroll-margin-top: 6rem; }
+  :focus-visible { outline: 2px solid #CBACF9; outline-offset: 4px; }
+  a, button { -webkit-tap-highlight-color: transparent; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-delay: 0ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   }
 }
 
 @layer utilities {
   .heading {
-    @apply font-bold text-4xl md:text-5xl text-center;
+    @apply font-bold text-3xl sm:text-4xl md:text-5xl text-center;
   }
 
   .black-gradient {
     background: linear-gradient(90deg, #161a31 0%, #06091f 100%);
   }
+}
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #000319;
+  padding: 0.75rem 1rem;
+}
+.skip-link:focus { transform: translateY(0); }
+
+.hero-word { animation: word-reveal 0.5s both; }
+@keyframes word-reveal {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
 }
