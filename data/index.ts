@@ -107,6 +107,8 @@ export const projects = [
     id: 5,
     title: "Laminar Mobile App",
     category: "Trade operations and rewards",
+    status: "In development",
+    availability: "Coming soon to Google Play",
     des: "A mobile app that simplifies trade operations for dealers, consultants, and field teams. It brings sales orders, stock visibility, product catalogs, Trade Rewards, onboarding, and customer support into workflows tailored to each role.",
     technologies: ["Flutter", "Dart", "Riverpod"],
     img: "/laminar.png",

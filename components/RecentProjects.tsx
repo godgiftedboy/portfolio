@@ -13,7 +13,12 @@ const RecentProjects = () => {
             key={item.id}
             className={`min-w-0 rounded-3xl border bg-[#04071d] p-6 lg:p-8 flex flex-col ${item.id === 1 ? "border-purple/60" : "border-white/10"}`}
           >
-            <p className="text-purple text-sm font-semibold">{item.category}</p>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-purple text-sm font-semibold">{item.category}</p>
+              {item.status && (
+                <span className="rounded-full border border-amber-300/30 bg-amber-400/10 px-3 py-1 text-sm font-medium text-amber-200">{item.status}</span>
+              )}
+            </div>
             <h3 className="font-bold text-2xl mt-3">{item.title}</h3>
             {item.img && (
               <div className="relative w-full h-80 rounded-xl bg-[#13162d] mt-5 overflow-hidden">
@@ -32,6 +37,9 @@ const RecentProjects = () => {
                 <li key={technology} className="rounded-full border border-white/10 bg-[#13162d] px-3 py-1 text-sm text-white-100">{technology}</li>
               ))}
             </ul>
+            {item.availability && (
+              <p className="mt-6 text-sm font-medium text-white-100">{item.availability}</p>
+            )}
             {item.links.length > 0 && (
               <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
                 {item.links.map((link) => (
