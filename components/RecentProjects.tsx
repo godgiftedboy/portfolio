@@ -32,10 +32,14 @@ const RecentProjects = () => {
                 <li key={technology} className="rounded-full border border-white/10 bg-[#13162d] px-3 py-1 text-sm text-white-100">{technology}</li>
               ))}
             </ul>
-            {item.link && (
-              <a href={item.link} target="_blank" rel="noopener noreferrer" className="mt-6 text-purple underline underline-offset-4 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple">
-                {item.linkLabel}<span className="sr-only">: {item.title} (opens in a new tab)</span>
-              </a>
+            {item.links.length > 0 && (
+              <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+                {item.links.map((link) => (
+                  <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="text-purple underline underline-offset-4 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple">
+                    {link.label}<span className="sr-only">: {item.title} (opens in a new tab)</span>
+                  </a>
+                ))}
+              </div>
             )}
           </article>
         ))}

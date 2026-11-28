@@ -77,8 +77,10 @@ export const projects = [
     des: "Contributed to Naasa Securities' trading app, from its legacy Ionic/Cordova codebase to redevelopment in Flutter. Implemented Keycloak authentication, biometric login, SSL certificate pinning, and socket connections for real-time stock data.",
     technologies: ["Flutter", "Keycloak", "WebSockets", "Ionic / Cordova"],
     img: "/naasa-x.png",
-    link: "https://play.google.com/store/apps/details?id=com.nepse.nepal",
-    linkLabel: "View on Google Play",
+    links: [
+      { label: "App Store", href: "https://apps.apple.com/us/app/naasa-x/id6737237945" },
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.nepse.nepal" },
+    ],
   },
   {
     id: 2,
@@ -87,8 +89,10 @@ export const projects = [
     des: "Integrated interactive TradingView charts through InAppWebView for technical analysis. Contributed to the Riverpod migration from StateNotifier to AsyncNotifier and maintained the app for stability and performance.",
     technologies: ["Flutter", "Riverpod", "TradingView", "InAppWebView"],
     img: "/merolagani.jpg",
-    link: "https://play.google.com/store/apps/details?id=com.podamibe.merolagani",
-    linkLabel: "View on Google Play",
+    links: [
+      { label: "App Store", href: "https://apps.apple.com/us/app/merolagani-nepse-app/id1583525414" },
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.podamibe.merolagani" },
+    ],
   },
   {
     id: 4,
@@ -97,8 +101,7 @@ export const projects = [
     des: "Built Flutter interfaces and integrated REST APIs for a municipal-services app. Worked with a Node.js and MongoDB backend, including Akash SMS integration for one-time password verification.",
     technologies: ["Flutter", "GetX", "Node.js", "MongoDB"],
     img: "/epalika.png",
-    link: "https://redwire.com.np/epalika/",
-    linkLabel: "View project",
+    links: [{ label: "View project", href: "https://redwire.com.np/epalika/" }],
   },
   {
     id: 5,
@@ -107,8 +110,7 @@ export const projects = [
     des: "Developed a Flutter and Node.js app for creating and viewing tasks online or offline, with automatic synchronization when connectivity returns. Explored TypeScript and Docker through the project.",
     technologies: ["Flutter", "Node.js", "TypeScript", "Docker"],
     img: "",
-    link: "",
-    linkLabel: "",
+    links: [],
   },
   {
     id: 6,
@@ -117,8 +119,7 @@ export const projects = [
     des: "Developed a music application with Flutter and Riverpod, a FastAPI backend, PostgreSQL for server data, and Hive for local storage.",
     technologies: ["Flutter", "Riverpod", "FastAPI", "PostgreSQL", "Hive"],
     img: "",
-    link: "",
-    linkLabel: "",
+    links: [],
   },
 ];
 
