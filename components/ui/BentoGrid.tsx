@@ -50,8 +50,8 @@ export const BentoGridItem = ({
   spareImg?: string;
 
 }) => {
-  const leftLists = ["Flutter", "Firebase", "Dart"];
-  const rightLists = ["ReactJS (MERN)", "Django", "TypeScript"];
+  const leftLists = ["Flutter", "Riverpod", "Dart"];
+  const rightLists = ["Node.js", "Firebase", "PostgreSQL"];
   const [copied, setCopied] = useState(false);
 
   const defaultOptions = {

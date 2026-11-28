@@ -17,8 +17,8 @@ export default function Home() {
         <FloatingNav navItems={navItems}></FloatingNav>
         <Hero/>
         <Grid/>
-        <RecentProjects/>
         <Experience/>
+        <RecentProjects/>
         <Footer/>
       </div>
     </main>

@@ -21,14 +21,14 @@ const Hero = () => {
         <div className='flex justify-center relative my-20 z-10'>
             <div className='max-w-[89vw] md:max-w-2xl lg:max-w-[60vw] flex flex-col items-center justify-center'> 
               <h2 className='uppercase tracking-widest text-xs text-center text-blue-100 max-w-80'>
-                Web / Flutter Developer
+                Flutter Developer · Mid-Level Engineer
               </h2>
-              <TextGenerateEffect words="Strong Eagerness to Learn and Grow"
+              <TextGenerateEffect words="Building Mobile Apps for Finance and Everyday Life"
               className='text-center text-[40px] md:text-5xl lg:text-6xl'>
 
               </TextGenerateEffect>
               <p className='text-center md:tracking-wider mb-4 text-sm md:text-lg lg:text-2xl'>
-                Hi! I&apos;m Raj Prajapati
+                Hi! I&apos;m Raj Prajapati, a Flutter developer based in Bhaktapur, Nepal.
               </p>
               <a href="#projects">
                 <MagicButton title='My Works' icon={<FaLocationArrow/>} position={'right'}/>

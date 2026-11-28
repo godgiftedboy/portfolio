@@ -6,8 +6,8 @@ import {ThemeProvider} from './provider'
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Raj Portfolio",
-  description: "Learning",
+  title: "Raj Prajapati | Flutter Developer",
+  description: "Flutter developer and Mid-Level Engineer building financial, public-service, and health applications. Explore Raj Prajapati’s experience and selected mobile projects.",
 };
 
 export default function RootLayout({
