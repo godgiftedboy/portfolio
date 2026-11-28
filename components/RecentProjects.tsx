@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { projects } from "@/data";
 
 const RecentProjects = () => {
@@ -15,7 +16,15 @@ const RecentProjects = () => {
             <p className="text-purple text-sm font-semibold">{item.category}</p>
             <h3 className="font-bold text-2xl mt-3">{item.title}</h3>
             {item.img && (
-              <img src={item.img} alt="E-Palika municipal-services app screens" className="w-full h-48 object-contain rounded-xl bg-[#13162d] mt-5" />
+              <div className="relative w-full h-80 rounded-xl bg-[#13162d] mt-5 overflow-hidden">
+                <Image
+                  src={item.img}
+                  alt={`${item.title} mobile app preview`}
+                  fill
+                  sizes="(min-width: 1280px) 560px, (min-width: 768px) 45vw, 90vw"
+                  className="object-contain"
+                />
+              </div>
             )}
             <p className="text-white-100 text-base leading-relaxed mt-4">{item.des}</p>
             <ul aria-label="Technologies" className="flex flex-wrap gap-2 mt-6">
