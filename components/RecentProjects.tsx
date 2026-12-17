@@ -1,84 +1,58 @@
-"use client";
-
-import { FaLocationArrow } from "react-icons/fa6";
-
+import Image from "next/image";
 import { projects } from "@/data";
-import { PinContainer } from "../components/ui/Pin";
 
 const RecentProjects = () => {
   return (
-    <div className="py-20" id="projects">
-      <h1 className="heading">
-        Some of the{" "}
-        <span className="text-purple">recent projects</span>
-      </h1>
-      <div className="flex flex-wrap items-center justify-center p-4 gap-x-24 gap-y-8 mt-10">
+    <section className="py-20" id="projects" aria-labelledby="projects-heading">
+      <h2 className="heading" id="projects-heading">
+        Selected <span className="text-purple">projects</span>
+      </h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
         {projects.map((item) => (
-          <div
-            className="lg:min-h-[32.5rem] h-[25rem] flex items-center justify-center sm:w-96 w-[80vw]"
+          <article
             key={item.id}
+            className={`min-w-0 rounded-3xl border bg-[#04071d] p-6 lg:p-8 flex flex-col ${item.id === 1 ? "border-purple/60" : "border-white/10"}`}
           >
-            <PinContainer
-              title={item.title}
-              href={item.link}
-            >
-              <div className="relative flex items-center justify-center sm:w-96 w-[80vw] overflow-hidden h-[20vh] lg:h-[30vh] mb-10">
-                <div
-                  className="relative w-full h-full overflow-hidden lg:rounded-3xl"
-                  style={{ backgroundColor: "#13162D" }}
-                >
-                  <img src="./bg.png" alt="bgimg" />
-                </div>
-                <img
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-purple text-sm font-semibold">{item.category}</p>
+              {item.status && (
+                <span className="rounded-full border border-amber-300/30 bg-amber-400/10 px-3 py-1 text-sm font-medium text-amber-200">{item.status}</span>
+              )}
+            </div>
+            <h3 className="font-bold text-2xl mt-3">{item.title}</h3>
+            {item.img && (
+              <div className="relative w-full h-80 rounded-xl bg-[#13162d] mt-5 overflow-hidden">
+                <Image
                   src={item.img}
-                  alt="cover"
-                  className="z-10 absolute bottom-0"
+                  alt={`${item.title} mobile app preview`}
+                  fill
+                  sizes="(min-width: 1280px) 560px, (min-width: 768px) 45vw, 90vw"
+                  className="object-contain"
                 />
               </div>
-
-              <h1 className="font-bold lg:text-2xl md:text-xl text-base line-clamp-1">
-                {item.title}
-              </h1>
-
-              <p
-                className="lg:text-xl lg:font-normal font-light text-sm line-clamp-2"
-                style={{
-                  color: "#BEC1DD",
-                  margin: "1vh 0",
-                }}
-              >
-                {item.des}
-              </p>
-
-              <div className="flex items-center justify-between mt-7 mb-3">
-                <div className="flex items-center">
-                  {item.iconLists.map((icon, index) => (
-                    <div
-                      key={index}
-                      className="border border-white/[.2] rounded-full bg-black lg:w-10 lg:h-10 w-8 h-8 flex justify-center items-center"
-                      style={{
-                        transform: `translateX(-${5 * index + 2}px)`,
-                      }}
-                    >
-                      <img src={icon} alt="icon5" className="p-2" />
-                    </div>
-                  ))}
-                </div>
-
-                <div className="flex justify-center items-center">
-                  <a href={item.link}>
-                  <p className="flex lg:text-xl md:text-xs text-sm text-purple">
-                  {item.id===1?"Available soon on Google PlayStore":"Open Github"} 
-                  {item.id===1?null:(<FaLocationArrow className="mt-1.5 ml-2" color="#CBACF9" />)}
-                  </p>
+            )}
+            <p className="text-white-100 text-base leading-relaxed mt-4">{item.des}</p>
+            <ul aria-label="Technologies" className="flex flex-wrap gap-2 mt-6">
+              {item.technologies.map((technology) => (
+                <li key={technology} className="rounded-full border border-white/10 bg-[#13162d] px-3 py-1 text-sm text-white-100">{technology}</li>
+              ))}
+            </ul>
+            {item.availability && (
+              <p className="mt-6 text-sm font-medium text-white-100">{item.availability}</p>
+            )}
+            {item.links.length > 0 && (
+              <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+                {item.links.map((link) => (
+                  <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-purple underline underline-offset-4 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple">
+                    {link.label}<span className="sr-only">: {item.title} (opens in a new tab)</span>
                   </a>
-                </div>
+                ))}
               </div>
-            </PinContainer>
-          </div>
+            )}
+          </article>
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 

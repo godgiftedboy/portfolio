@@ -1,16 +1,16 @@
 export const navItems = [
   { name: "About", link: "#about" },
-  { name: "Projects", link: "#projects" },
   { name: "Experience", link: "#experiences" },
+  { name: "Projects", link: "#projects" },
   { name: "Contact", link: "#contact" },
 ];
 
 export const gridItems = [
   {
     id: 1,
-    title: " Actively engaged in online courses, tutorials, and community forums to stay updated",
+    title: "Building cross-platform mobile applications for Android and iOS using Flutter.",
     description: "",
-    className: "lg:col-span-3 md:col-span-6 md:row-span-4 lg:min-h-[60vh]",
+    className: "lg:col-span-3 md:col-span-6 md:row-span-4 lg:min-h-[28rem]",
     imgClassName: "w-full h-full",
     titleClassName: "justify-end",
     img: "./b1.svg",
@@ -18,7 +18,7 @@ export const gridItems = [
   },
   {
     id: 2,
-    title: "Passion for creating web and mobile applications.",
+    title: "Based in Bhaktapur, Nepal. Building web and mobile applications.",
     description: "",
     className: "lg:col-span-2 md:col-span-3 md:row-span-2",
     imgClassName: "",
@@ -38,7 +38,7 @@ export const gridItems = [
   },
   {
     id: 4,
-    title: "Tech enthusiast with a passion for development.",
+    title: "BSc in Computer Science and Information Technology",
     description: "",
     className: "lg:col-span-2 md:col-span-3 md:row-span-1",
     imgClassName: "",
@@ -49,8 +49,9 @@ export const gridItems = [
 
   {
     id: 5,
-    title: "Currently learning NextJS with Aceternity Animation library",
-    description: "Present",
+    title: "Mobile app quality, design, and security",
+    description: "My focus",
+    body: "Building mobile apps with clear layouts, simple navigation, reliable performance, and secure handling of user data.",
     className: "md:col-span-3 md:row-span-2",
     imgClassName: "absolute right-0 bottom-0 md:w-96 w-60",
     titleClassName: "justify-center md:justify-start lg:justify-center",
@@ -63,7 +64,7 @@ export const gridItems = [
     description: "",
     className: "lg:col-span-2 md:col-span-3 md:row-span-1",
     imgClassName: "",
-    titleClassName: "justify-center md:max-w-full max-w-60 text-center",
+    titleClassName: "justify-center text-center",
     img: "",
     spareImg: "",
   },
@@ -72,77 +73,91 @@ export const gridItems = [
 export const projects = [
   {
     id: 1,
-    title: "Epalika (E-governance application)",
-    des: "Developed using Flutter (GetX) and backend powered by a Node.js server with MongoDB.",
-    img: "./epalika.png",
-    iconLists: ["./dart.svg", "./flutter.svg", "./javascript.svg", "./node-js.svg", "./mongodb.svg"],
-    link: "https://redwire.com.np/epalika/",
+    title: "Naasa X TMS",
+    category: "Featured · Financial trading",
+    des: "A mobile trading app for Naasa Securities that lets investors buy and sell stocks, monitor their portfolios, and follow real-time market trends in one place.",
+    technologies: ["Flutter", "Keycloak", "WebSockets", "Ionic / Cordova"],
+    img: "/naasa-x.png",
+    links: [
+      { label: "App Store", href: "https://apps.apple.com/us/app/naasa-x/id6737237945" },
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.nepse.nepal" },
+    ],
   },
   {
     id: 2,
-    title: "GlobalChat App (Chatting application)",
-    des: "Developed using Flutter (Provider as Statemanagement tool) and Firebase (Firebase Authentication, Firestore Database).",
-    img: "./globalchat.png",
-    iconLists: ["./dart.svg", "./flutter.svg","./firebase.svg"],
-    link: "https://github.com/godgiftedboy/GlobalChat-app-Flutter-",
-  },
-  {
-    id: 3,
-    title: "iNotebook",
-    des: "Cloud Based Notebook (MongoDB, Express, React, Node)",
-    img: "./inotebook.png",
-    iconLists: ["./mongodb.svg","./express-js.svg","./re.svg", "./node-js.svg", "./javascript.svg"],
-    link: "https://github.com/godgiftedboy/inotebook",
+    title: "Mero Lagani Mobile App",
+    category: "Financial news and analytics",
+    des: "A stock market and financial news app with live share prices, market news, company announcements, financial reports, and interactive charts. Portfolio tools help investors track their investments and research the market.",
+    technologies: ["Flutter", "Riverpod", "TradingView", "InAppWebView"],
+    img: "/merolagani.jpg",
+    links: [
+      { label: "App Store", href: "https://apps.apple.com/us/app/merolagani-nepse-app/id1583525414" },
+      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.podamibe.merolagani" },
+    ],
   },
   {
     id: 4,
-    title: "ADMIN DASHBOARD (Full Stack MERN)",
-    des: "Using Material UI, Nivo Charts, Redux, Node JS, Express Js, MongoDB and so on",
-    img: "./admindashboard.png",
-    iconLists: ["./mongodb.svg","./express-js.svg","./re.svg", "./node-js.svg", "./javascript.svg"],
-    link: "https://github.com/godgiftedboy/Admin-panel-MERN",
+    title: "E-Palika",
+    category: "Municipal services",
+    des: "An e-governance mobile app that makes essential municipal services easier for residents to access.",
+    technologies: ["Flutter", "GetX", "Node.js", "MongoDB"],
+    img: "/epalika.png",
+    links: [{ label: "View project", href: "https://redwire.com.np/epalika/" }],
+  },
+  {
+    id: 5,
+    title: "Laminar Mobile App",
+    category: "Trade operations and rewards",
+    status: "In development",
+    availability: "Coming soon to Google Play",
+    des: "A mobile app that simplifies trade operations for dealers, consultants, and field teams. It brings sales orders, stock visibility, product catalogs, Trade Rewards, onboarding, and customer support into workflows tailored to each role.",
+    technologies: ["Flutter", "Dart", "Riverpod"],
+    img: "/laminar.png",
+    links: [],
   },
 ];
 
 export const workExperience = [
   {
     id: 1,
-    title: "Flutter Developer Intern",
-    desc: "GetX State Management, Interacting with Node js server, Push Notifications using Firebase Cloud Messaging, GetX Localization for cross language app development, Displaying Charts using fl_chart package from pub.dev",
-    className: "md:col-span-2",
+    title: "Mid-Level Engineer",
+    company: "Cognix Insights",
+    period: "Aug 2024 - Present",
+    progression: "Previously Associate Flutter Developer and Flutter Developer Intern",
+    highlights: [
+      "Developed and maintained Flutter mobile apps for financial services, including Naasa X and Mero Lagani, working on app features, user interfaces, and ongoing updates.",
+      "Delivered a dealer management and loyalty app for a tile company as the sole mobile developer, collaborating with the backend team from development through delivery.",
+      "Worked on real-time market updates, interactive charts, push notifications, and local data caching to support responsive mobile experiences.",
+      "Supported app quality through unit and widget testing, and worked with deep linking and Android and iOS release workflows.",
+      "Added secure sign-in with Keycloak and biometrics, alongside certificate pinning to protect app connections.",
+    ],
     thumbnail: "./exp1.svg",
   },
   {
     id: 2,
-    title: "React Web Development",
-    desc: "Designed and developed Admin dashboard (CMS) using Material UI creating custom theme.",
-    className: "md:col-span-2", // change to md:col-span-2
+    title: "Flutter Developer Intern",
+    company: "Redwire Pvt. Ltd.",
+    period: "Jan 2024 - Apr 2024",
+    progression: "",
+    highlights: [
+      "Built Flutter screens and connected them to backend services for E-Palika, a municipal-services mobile app.",
+      "Worked on multilingual interfaces, push notifications, and charts to make app information accessible and useful to residents.",
+      "Gained hands-on experience with GetX state management and backend API development while building mobile app features.",
+    ],
     thumbnail: "./exp2.svg",
-  },
-  {
-    id: 3,
-    title: "Freelance App Dev Project",
-    desc: "Led the dev of a mobile app for a client, from initial concept to deployment on app stores.",
-    className: "md:col-span-2", // change to md:col-span-2
-    thumbnail: "./exp3.svg",
-  },
-  {
-    id: 4,
-    title: "Searching...",
-    desc: "",
-    className: "md:col-span-2",
-    thumbnail: "./exp4.svg",
   },
 ];
 
 export const socialMedia = [
   {
     id: 1,
+    name: "GitHub",
     img: "./git.svg",
     link:"https://github.com/godgiftedboy/"
   },
   {
     id: 2,
+    name: "LinkedIn",
     img: "./link.svg",
     link:"https://www.linkedin.com/in/raj-prajapati-98a9602a5/"
   },

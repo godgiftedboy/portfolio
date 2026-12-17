@@ -1,6 +1,6 @@
 "use client";
-import React from "react";
-import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { useReducedMotion } from "framer-motion";
 import dynamic from "next/dynamic";
 
 const World = dynamic(() => import("./Globe").then((m) => m.World), {
@@ -8,6 +8,19 @@ const World = dynamic(() => import("./Globe").then((m) => m.World), {
 });
 
 export function GridGlobe() {
+  const reducedMotion = useReducedMotion();
+  const [webgl, setWebgl] = useState<"pending" | "available" | "unavailable">("pending");
+  useEffect(() => {
+    if (reducedMotion) return;
+    try {
+      const canvas = document.createElement("canvas");
+      const context = canvas.getContext("webgl2");
+      setWebgl(context ? "available" : "unavailable");
+      context?.getExtension("WEBGL_lose_context")?.loseContext();
+    } catch {
+      setWebgl("unavailable");
+    }
+  }, [reducedMotion]);
   const globeConfig = {
     pointSize: 4,
     globeColor: "#062056",
@@ -395,14 +408,13 @@ export function GridGlobe() {
   ];
 
   return (
-    <div className="flex items-center justify-center absolute -left-5 top-36 md:top-40 w-full h-full">
-      <div className="max-w-7xl mx-auto w-full relative overflow-hidden px-4 h-96">
-        
-        <div className="absolute w-full bottom-0 inset-x-0 h-40 bg-gradient-to-b pointer-events-none select-none from-transparent dark:to-black to-white z-40" />
-        <div className="absolute w-full h-72 md:h-full z-10">
-          <World data={sampleArcs} globeConfig={globeConfig} />
-        </div>
-      </div>
+    <div aria-hidden="true" data-webgl={webgl} className="pointer-events-none relative mt-6 h-56 w-full overflow-hidden">
+      {webgl === "available" && !reducedMotion ? (
+        <World data={sampleArcs} globeConfig={globeConfig} />
+      ) : (
+        <div className="mx-auto mt-4 h-44 w-44 rounded-full border border-blue-100/20 bg-[radial-gradient(circle_at_30%_30%,#3b82f6,#062056_60%,#04071d)]" />
+      )}
+      <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-[#04071d]" />
     </div>
   );
 }

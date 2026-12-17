@@ -1,42 +1,24 @@
-import React from 'react'
-import {Spotlight} from '../components/ui/Spotlight'
-import {TextGenerateEffect} from '../components/ui/TextGenerateEffect'
-import MagicButton from '../components/ui/MagicButton'
-import { FaLocationArrow } from 'react-icons/fa';
-const Hero = () => {
-  return (
-    <div className='pb-20 pt-36'>
-        <div>
-            <Spotlight className="-top-40 -left-10 md:-left-32 md:-top-20 
-            h-screen" fill='white'/>
-            <Spotlight className="top-10 left-full h-[80vh] w-[50vw]" 
-            fill='purple'/>
-            <Spotlight className="top-28 left-80 h-[80vh] w-[50vw]" 
-            fill='blue'/>     
-        </div>
-        <div className="h-screen w-full dark:bg-black-100 bg-white  dark:bg-grid-white/[0.03] bg-grid-black/[0.2] absolute top-0 left-0 flex items-center justify-center">
-          <div className="absolute pointer-events-none inset-0 flex items-center justify-center dark:bg-black-100 bg-white [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]">
-          </div>    
-        </div>
-        <div className='flex justify-center relative my-20 z-10'>
-            <div className='max-w-[89vw] md:max-w-2xl lg:max-w-[60vw] flex flex-col items-center justify-center'> 
-              <h2 className='uppercase tracking-widest text-xs text-center text-blue-100 max-w-80'>
-                Web / Flutter Developer
-              </h2>
-              <TextGenerateEffect words="Strong Eagerness to Learn and Grow"
-              className='text-center text-[40px] md:text-5xl lg:text-6xl'>
+import { Spotlight } from "./ui/Spotlight";
+import { TextGenerateEffect } from "./ui/TextGenerateEffect";
+import MagicButton from "./ui/MagicButton";
 
-              </TextGenerateEffect>
-              <p className='text-center md:tracking-wider mb-4 text-sm md:text-lg lg:text-2xl'>
-                Hi! I&apos;m Raj Prajapati
-              </p>
-              <a href="#projects">
-                <MagicButton title='My Works' icon={<FaLocationArrow/>} position={'right'}/>
-              </a>
-            </div>
-          </div>
+const Hero = () => (
+  <header className="relative isolate overflow-hidden pb-16 pt-32 sm:pb-24 sm:pt-44">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+      <Spotlight className="-top-40 -left-10 md:-left-32 md:-top-20 h-screen" fill="white" />
+      <Spotlight className="top-10 left-full h-[80vh] w-[50vw]" fill="purple" />
+      <Spotlight className="top-28 left-80 h-[80vh] w-[50vw]" fill="blue" />
+      <div className="absolute inset-0 bg-grid-white/[0.03] [mask-image:radial-gradient(ellipse_at_center,black,transparent)]" />
     </div>
-  )
-}
+    <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 text-center">
+      <p className="text-sm uppercase tracking-widest text-blue-100">Flutter Developer · Mid-Level Engineer</p>
+      <TextGenerateEffect words="Building Mobile Apps for Finance and Everyday Life" className="text-4xl sm:text-5xl lg:text-6xl" />
+      <p className="max-w-2xl text-base leading-relaxed text-white-100 sm:text-xl">
+        Hi! I&apos;m Raj Prajapati, a Flutter developer based in Bhaktapur, Nepal.
+      </p>
+      <MagicButton title="My Works" icon={null} position="right" href="#projects" />
+    </div>
+  </header>
+);
 
-export default Hero
+export default Hero;
